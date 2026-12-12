@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Real-Time Log Monitoring Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Real-Time Log Monitoring</h1>
+        <p>Application Log Analytics Dashboard</p>
+    </header>
+
+    <main>
+
+        <!-- Statistics Cards -->
+        <section class="stats-container">
+
+            <div class="card total">
+                <h3>Total Logs</h3>
+                <h2 id="total-count">0</h2>
+            </div>
+
+            <div class="card info">
+                <h3>INFO</h3>
+                <h2 id="info-count">0</h2>
+            </div>
+
+            <div class="card warning">
+                <h3>WARNING</h3>
+                <h2 id="warning-count">0</h2>
+            </div>
+
+            <div class="card error">
+                <h3>ERROR</h3>
+                <h2 id="error-count">0</h2>
+            </div>
+
+            <div class="card critical">
+                <h3>CRITICAL</h3>
+                <h2 id="critical-count">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Chart Section -->
+        <section class="chart-container">
+
+            <h2>Log Distribution</h2>
+
+            <canvas id="logChart"></canvas>
+
+        </section>
+
+
+        <!-- Live Logs Table -->
+        <section class="logs-container">
+
+            <h2>Live Log Activity</h2>
+
+            <!-- Search and Filter -->
+            <div class="filter-container">
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search logs..."
+                >
+
+                <select id="level-filter">
+
+                    <option value="ALL">All Logs</option>
+                    <option value="INFO">INFO</option>
+                    <option value="WARNING">WARNING</option>
+                    <option value="ERROR">ERROR</option>
+                    <option value="CRITICAL">CRITICAL</option>
+
+                </select>
+
+                <button id="export-btn">Export CSV</button>
+
+            </div>
+
+
+            <!-- Logs Table -->
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Timestamp</th>
+                        <th>Level</th>
+                        <th>Message</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="logs-table">
+
+                    <tr>
+                        <td colspan="4">Waiting for logs...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- WebSocket Status -->
+        <div class="connection-status">
+
+            WebSocket Status:
+
+            <span id="connection-status">Connecting...</span>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
